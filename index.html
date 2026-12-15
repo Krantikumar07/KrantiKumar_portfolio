@@ -670,7 +670,6 @@
       to { transform: rotate(0deg); }
     }
 
-    /* High-Graphic Data Intelligence Hub */
     .analyst-core-hub {
       position: relative;
       z-index: 10;
@@ -1127,7 +1126,7 @@
     }
 
     /* ============================================================
-       9. PROJECTS GALLERY (13 PROJECTS + OFFICIAL TOOL LINKS)
+       9. PROJECTS GALLERY (13 PROJECTS + REPOSITORY & OFFICIAL LINKS)
     ============================================================ */
     .filter-bar {
       display: flex;
@@ -1362,7 +1361,7 @@
     }
 
     .project-body {
-      padding: 1.35rem 1.45rem 1.4rem;
+      padding: 1.3rem 1.4rem 1.35rem;
       display: flex;
       flex-direction: column;
       flex: 1;
@@ -1379,21 +1378,21 @@
       border: 1px solid var(--border-accent);
       padding: 0.2rem 0.62rem;
       border-radius: 6px;
-      margin-bottom: 0.65rem;
+      margin-bottom: 0.6rem;
     }
 
     .project-title {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 1.06rem;
+      font-size: 1.05rem;
       font-weight: 700;
       line-height: 1.35;
-      margin-bottom: 0.5rem;
+      margin-bottom: 0.45rem;
     }
 
     .project-summary {
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       color: var(--text-secondary);
-      margin-bottom: 1rem;
+      margin-bottom: 0.95rem;
       flex: 1;
     }
 
@@ -1401,11 +1400,27 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.5rem;
-      padding-top: 0.8rem;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      padding-top: 0.75rem;
       border-top: 1px solid var(--border-subtle);
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 700;
+    }
+
+    .repo-link-chip {
+      font-family: 'JetBrains Mono', monospace;
+      padding: 0.24rem 0.58rem;
+      border-radius: 6px;
+      background: var(--badge-bg);
+      color: var(--accent-primary);
+      border: 1px solid var(--border-accent);
+      transition: all 0.2s ease;
+    }
+
+    .repo-link-chip:hover {
+      background: var(--accent-primary);
+      color: #060B19;
     }
 
     .official-tool-link {
@@ -1415,10 +1430,6 @@
     }
 
     .official-tool-link:hover {
-      color: var(--accent-primary);
-    }
-
-    .inspect-trigger {
       color: var(--accent-primary);
     }
 
@@ -1987,7 +1998,6 @@
           </div>
         </div>
 
-        <!-- SVG Data Waveform & Bar Telemetry Hub -->
         <div class="analyst-core-hub">
           <span class="core-badge-top">Analytics Engine</span>
           <div class="core-title-main">Insight Pipeline</div>
@@ -2197,7 +2207,6 @@
         </div>
       </div>
 
-      <!-- Interactive Analytics Query & Chart Switcher -->
       <div class="analytics-sandbox reveal">
         <div>
           <span class="section-divider-pill" style="margin-bottom:0.45rem;">Interactive Analytics Explorer</span>
@@ -2224,7 +2233,7 @@
   </section>
 
   <!-- ============================================================
-       SECTION 4: 13 PORTFOLIO PROJECTS WITH OFFICIAL TOOL LINKS
+       SECTION 4: 13 PORTFOLIO PROJECTS WITH REPO & OFFICIAL LINKS
   ============================================================ -->
   <section id="projects" class="section-band alt-band">
     <div class="container">
@@ -2494,24 +2503,27 @@
       <p id="modalDesc" style="color:var(--text-secondary);font-size:0.94rem;"></p>
       <ul class="modal-highlights" id="modalHighlights"></ul>
       <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
-        <a id="modalOfficialLink" href="https://github.com/Krantikumar07" target="_blank" rel="noopener" class="btn-primary">Official Tool Docs &nearr;</a>
-        <a href="https://github.com/Krantikumar07" target="_blank" rel="noopener" class="btn-secondary">GitHub Profile &nearr;</a>
+        <a id="modalRepoLink" href="https://github.com/Krantikumar07" target="_blank" rel="noopener" class="btn-primary">Open Repository &nearr;</a>
+        <a id="modalOfficialLink" href="https://github.com/Krantikumar07" target="_blank" rel="noopener" class="btn-secondary">Official Tool Docs &nearr;</a>
         <button class="btn-secondary" id="closeModalFooterBtn">Close Preview</button>
       </div>
     </div>
   </div>
 
   <!-- ============================================================
-       JAVASCRIPT: PROJECTS, OFFICIAL LINKS, SANDBOX, CANVAS & THEME
+       JAVASCRIPT: PROJECTS, REPO LINKS, OFFICIAL LINKS, SANDBOX & CANVAS
   ============================================================ -->
   <script>
     document.addEventListener("DOMContentLoaded", function () {
+      const GITHUB_BASE = "https://github.com/Krantikumar07";
+
       const projects = [
         {
           id: 1,
           title: "Sales Data Analysis & Business Insights",
           category: "Excel",
           tag: "Excel • Pivot Tables • Reporting",
+          repoUrl: `${GITHUB_BASE}/sales-data-analysis-excel`,
           officialName: "Microsoft Excel",
           officialUrl: "https://www.microsoft.com/en-us/microsoft-365/excel",
           type: "bi",
@@ -2535,6 +2547,7 @@
           title: "Excel KPI Dashboard & Performance Reporting",
           category: "Excel",
           tag: "Excel • KPI Cards • Slicers",
+          repoUrl: `${GITHUB_BASE}/excel-kpi-performance-dashboard`,
           officialName: "Microsoft Excel",
           officialUrl: "https://www.microsoft.com/en-us/microsoft-365/excel",
           type: "bi",
@@ -2558,6 +2571,7 @@
           title: "Interactive Sales Performance Dashboard",
           category: "Power BI",
           tag: "Power BI • DAX • Data Modeling",
+          repoUrl: `${GITHUB_BASE}/sales-performance-powerbi-dashboard`,
           officialName: "Microsoft Power BI",
           officialUrl: "https://www.microsoft.com/en-us/power-platform/products/power-bi",
           type: "bi",
@@ -2581,6 +2595,7 @@
           title: "Financial Performance & Profit Analysis",
           category: "Power BI",
           tag: "Power BI • P&L • Variance",
+          repoUrl: `${GITHUB_BASE}/financial-profit-analysis-powerbi`,
           officialName: "Microsoft Power BI",
           officialUrl: "https://www.microsoft.com/en-us/power-platform/products/power-bi",
           type: "bi",
@@ -2604,6 +2619,7 @@
           title: "HR Analytics & Workforce Insights",
           category: "Power BI",
           tag: "Power BI • Attrition • Retention",
+          repoUrl: `${GITHUB_BASE}/hr-analytics-workforce-powerbi`,
           officialName: "Microsoft Power BI",
           officialUrl: "https://www.microsoft.com/en-us/power-platform/products/power-bi",
           type: "bi",
@@ -2627,6 +2643,7 @@
           title: "Customer & Product Performance Dashboard",
           category: "Power BI",
           tag: "Power BI • Segmentation • Retention",
+          repoUrl: `${GITHUB_BASE}/customer-product-performance-powerbi`,
           officialName: "Microsoft Power BI",
           officialUrl: "https://www.microsoft.com/en-us/power-platform/products/power-bi",
           type: "bi",
@@ -2650,6 +2667,7 @@
           title: "Business Data Analysis Using SQL",
           category: "SQL",
           tag: "SQL • MySQL • Joins & Aggregations",
+          repoUrl: `${GITHUB_BASE}/business-data-analysis-sql`,
           officialName: "MySQL Official",
           officialUrl: "https://www.mysql.com/",
           type: "sql",
@@ -2672,6 +2690,7 @@
           title: "Customer Orders & Revenue Analysis",
           category: "SQL",
           tag: "MySQL • RFM • Cohort Queries",
+          repoUrl: `${GITHUB_BASE}/customer-orders-revenue-sql`,
           officialName: "MySQL Official",
           officialUrl: "https://www.mysql.com/",
           type: "sql",
@@ -2694,6 +2713,7 @@
           title: "Data Cleaning & Exploratory Data Analysis",
           category: "Python",
           tag: "Python • Pandas • EDA",
+          repoUrl: `${GITHUB_BASE}/data-cleaning-eda-pandas`,
           officialName: "Pandas Docs",
           officialUrl: "https://pandas.pydata.org/",
           type: "python",
@@ -2717,6 +2737,7 @@
           title: "Retail Sales Analysis & Visualization",
           category: "Python",
           tag: "Python • Pandas • Matplotlib",
+          repoUrl: `${GITHUB_BASE}/retail-sales-analysis-matplotlib`,
           officialName: "Matplotlib Docs",
           officialUrl: "https://matplotlib.org/",
           type: "python",
@@ -2740,6 +2761,7 @@
           title: "Numerical Data Analysis & Statistical Operations",
           category: "Python",
           tag: "Python • NumPy • Statistics",
+          repoUrl: `${GITHUB_BASE}/numerical-data-analysis-numpy`,
           officialName: "NumPy Docs",
           officialUrl: "https://numpy.org/",
           type: "python",
@@ -2763,6 +2785,7 @@
           title: "Student Management System",
           category: "Desktop App",
           tag: "Python • SQL • Tkinter GUI",
+          repoUrl: `${GITHUB_BASE}/student-management-system-python-sql`,
           officialName: "Python Tkinter Docs",
           officialUrl: "https://docs.python.org/3/library/tkinter.html",
           type: "desktop",
@@ -2780,6 +2803,7 @@
           title: "Inventory Management System",
           category: "Desktop App",
           tag: "Python • SQL • Tkinter GUI",
+          repoUrl: `${GITHUB_BASE}/inventory-management-system-python-sql`,
           officialName: "Python Tkinter Docs",
           officialUrl: "https://docs.python.org/3/library/tkinter.html",
           type: "desktop",
@@ -2924,8 +2948,8 @@
                 <h3 class="project-title">${p.title}</h3>
                 <p class="project-summary">${p.summary}</p>
                 <div class="project-links-row">
+                  <a href="${p.repoUrl}" target="_blank" rel="noopener" class="repo-link-chip" onclick="event.stopPropagation();">GitHub Repo &nearr;</a>
                   <a href="${p.officialUrl}" target="_blank" rel="noopener" class="official-tool-link" onclick="event.stopPropagation();">${p.officialName} &nearr;</a>
-                  <span class="inspect-trigger">Inspect &rarr;</span>
                 </div>
               </div>
             </article>
@@ -3076,6 +3100,10 @@
         document.getElementById("modalHighlights").innerHTML = proj.highlights
           .map((h) => `<li>${h}</li>`)
           .join("");
+
+        const repoLinkEl = document.getElementById("modalRepoLink");
+        repoLinkEl.href = proj.repoUrl;
+        repoLinkEl.textContent = "GitHub Repository ↗";
 
         const officialLinkEl = document.getElementById("modalOfficialLink");
         officialLinkEl.href = proj.officialUrl;
