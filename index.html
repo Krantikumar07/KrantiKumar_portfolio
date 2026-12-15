@@ -1499,7 +1499,128 @@
     }
 
     /* ============================================================
-       11. ATS-FRIENDLY PRINTABLE RESUME SECTION
+       11. PORTFOLIO README SECTION (GITHUB README.md SHOWCASE)
+    ============================================================ */
+    .readme-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border-accent);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+    }
+
+    .readme-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.9rem 1.4rem;
+      background: rgba(6, 11, 25, 0.78);
+      border-bottom: 1px solid var(--border-subtle);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+    }
+
+    .readme-tabs {
+      display: flex;
+      gap: 0.45rem;
+    }
+
+    .readme-tab-btn {
+      padding: 0.35rem 0.8rem;
+      border-radius: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      transition: all 0.2s ease;
+    }
+
+    .readme-tab-btn.active {
+      background: var(--accent-primary);
+      color: #060B19;
+      border-color: var(--accent-primary);
+    }
+
+    .readme-rendered {
+      padding: 2rem;
+    }
+
+    .readme-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin: 0.85rem 0 1.35rem;
+    }
+
+    .readme-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0.26rem 0.65rem;
+      border-radius: 6px;
+      background: var(--badge-bg);
+      color: var(--accent-primary);
+      border: 1px solid var(--border-accent);
+    }
+
+    .readme-md-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 1.5rem;
+      margin-top: 1.15rem;
+    }
+
+    .readme-subbox {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 1.25rem;
+    }
+
+    .readme-subbox h4 {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-secondary);
+      margin-bottom: 0.65rem;
+    }
+
+    .readme-subbox ul {
+      padding-left: 1.1rem;
+      color: var(--text-secondary);
+      font-size: 0.86rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .readme-tree {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      color: var(--accent-primary);
+      line-height: 1.6;
+      white-space: pre-wrap;
+    }
+
+    .readme-raw-pre {
+      padding: 1.75rem;
+      background: #040812;
+      color: #E2E8F0;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      line-height: 1.55;
+      overflow-x: auto;
+      white-space: pre;
+    }
+
+    /* ============================================================
+       12. ATS-FRIENDLY PRINTABLE RESUME SECTION
     ============================================================ */
     .resume-sheet {
       background: var(--bg-card);
@@ -1573,7 +1694,7 @@
     }
 
     /* ============================================================
-       12. CONTACT SECTION
+       13. CONTACT SECTION
     ============================================================ */
     .contact-grid {
       display: grid;
@@ -1663,7 +1784,7 @@
     }
 
     /* ============================================================
-       13. PROJECT PREVIEW MODAL
+       14. PROJECT PREVIEW MODAL
     ============================================================ */
     .modal-backdrop {
       position: fixed;
@@ -1727,7 +1848,7 @@
     }
 
     /* ============================================================
-       14. FOOTER
+       15. FOOTER
     ============================================================ */
     footer {
       border-top: 1px solid var(--border-subtle);
@@ -1738,13 +1859,14 @@
     }
 
     /* ============================================================
-       15. RESPONSIVE & PRINT STYLES
+       16. RESPONSIVE & PRINT STYLES
     ============================================================ */
     @media (max-width: 1024px) {
       .hero { min-height: auto; padding: 3.5rem 0 3rem; }
       .hero-grid,
       .about-grid,
       .analytics-sandbox,
+      .readme-md-grid,
       .contact-grid {
         grid-template-columns: 1fr;
       }
@@ -1808,6 +1930,7 @@
         <a href="#experience">Experience</a>
         <a href="#training">Training</a>
         <a href="#education">Education</a>
+        <a href="#readme">README</a>
         <a href="#resume">Resume</a>
         <a href="#contact">Contact</a>
       </nav>
@@ -2331,13 +2454,82 @@
   </section>
 
   <!-- ============================================================
-       SECTION 8: ATS-FRIENDLY PRINTABLE RESUME SECTION
+       SECTION 8: PORTFOLIO README SECTION (PREVIEW + RAW MARKDOWN)
   ============================================================ -->
-  <section id="resume" class="section-band alt-band">
+  <section id="readme" class="section-band alt-band">
     <div class="container">
       <div class="section-head reveal no-print">
         <div>
-          <span class="section-divider-pill">Section 07 &bull; Curriculum Vitae</span>
+          <span class="section-divider-pill">Section 07 &bull; GitHub Documentation</span>
+          <h2 class="section-title">Portfolio README.md</h2>
+        </div>
+
+        <div class="readme-tabs">
+          <button type="button" class="readme-tab-btn active" id="btnReadmePreview">Preview</button>
+          <button type="button" class="readme-tab-btn" id="btnReadmeRaw">Raw Markdown</button>
+          <button type="button" class="copy-mini-btn" id="copyReadmeBtn">Copy README.md</button>
+        </div>
+      </div>
+
+      <div class="readme-card reveal">
+        <div class="readme-topbar">
+          <span>&#128196; README.md — Kranti Kumar Data Analytics Portfolio</span>
+          <span style="color:#10B981;">Read-Only Public Showcase</span>
+        </div>
+
+        <div class="readme-rendered" id="readmePreviewPanel">
+          <h3 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:1.45rem;font-weight:800;">
+            Kranti Kumar — Data Analytics Portfolio
+          </h3>
+          <p style="color:var(--text-secondary);font-size:0.92rem;margin-top:0.35rem;">
+            Turning Raw Data Into Business Decisions | Excel &bull; SQL &bull; MySQL &bull; Python (Pandas, NumPy, Matplotlib) &bull; Power BI
+          </p>
+
+          <div class="readme-badges">
+            <span class="readme-badge">13 Portfolio Projects</span>
+            <span class="readme-badge">BCA (2024–2027) • IGU Meerpur</span>
+            <span class="readme-badge">ZillionSoftech Trained</span>
+            <span class="readme-badge">Open for Internships</span>
+          </div>
+
+          <div class="readme-md-grid">
+            <div class="readme-subbox">
+              <h4>Repository Highlights</h4>
+              <ul>
+                <li><strong>Power BI (4):</strong> Sales Performance, Financial Profit, HR Workforce Attrition, Customer &amp; Product BI.</li>
+                <li><strong>Excel (2):</strong> Sales Data Insights &amp; Executive KPI Dashboard with dynamic slicers.</li>
+                <li><strong>SQL / MySQL (2):</strong> Business Data Analysis &amp; Customer Orders / Revenue Queries.</li>
+                <li><strong>Python Analytics (3):</strong> Pandas Data Cleaning &amp; EDA, Matplotlib Retail Charts, NumPy Statistics.</li>
+                <li><strong>Python + SQL Apps (2):</strong> Student Management System &amp; Inventory Management System.</li>
+              </ul>
+            </div>
+
+            <div class="readme-subbox">
+              <h4>Portfolio Structure</h4>
+              <pre class="readme-tree">Kranti-Kumar-Portfolio/
+├── index.html          # Interactive portfolio &amp; graphics
+├── dashboards/         # Power BI (.pbix) &amp; Excel reports
+├── sql-queries/        # MySQL analytical scripts
+├── python-eda/         # Pandas, NumPy &amp; Matplotlib notebooks
+├── desktop-apps/       # Python + SQL Tkinter applications
+└── README.md           # Documentation &amp; setup notes</pre>
+            </div>
+          </div>
+        </div>
+
+        <pre class="readme-raw-pre" id="readmeRawPanel" style="display:none;"></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECTION 9: ATS-FRIENDLY PRINTABLE RESUME SECTION
+  ============================================================ -->
+  <section id="resume" class="section-band">
+    <div class="container">
+      <div class="section-head reveal no-print">
+        <div>
+          <span class="section-divider-pill">Section 08 &bull; Curriculum Vitae</span>
           <h2 class="section-title">ATS-Formatted Resume</h2>
         </div>
         <button class="btn-primary" onclick="window.print()">Download / Print PDF Resume</button>
@@ -2401,13 +2593,13 @@
   </section>
 
   <!-- ============================================================
-       SECTION 9: CONTACT SECTION
+       SECTION 10: CONTACT SECTION
   ============================================================ -->
-  <section id="contact" class="section-band">
+  <section id="contact" class="section-band alt-band">
     <div class="container">
       <div class="section-head reveal">
         <div>
-          <span class="section-divider-pill">Section 08 &bull; Contact</span>
+          <span class="section-divider-pill">Section 09 &bull; Contact</span>
           <h2 class="section-title">Connect for Data Analytics Opportunities</h2>
         </div>
       </div>
@@ -2511,7 +2703,7 @@
   </div>
 
   <!-- ============================================================
-       JAVASCRIPT: PROJECTS, REPO LINKS, OFFICIAL LINKS, SANDBOX & CANVAS
+       JAVASCRIPT: PROJECTS, EXACT REPO URLS, README, SANDBOX & CANVAS
   ============================================================ -->
   <script>
     document.addEventListener("DOMContentLoaded", function () {
@@ -2523,7 +2715,7 @@
           title: "Sales Data Analysis & Business Insights",
           category: "Excel",
           tag: "Excel • Pivot Tables • Reporting",
-          repoUrl: `${GITHUB_BASE}/sales-data-analysis-excel`,
+          repoUrl: "https://github.com/Krantikumar07/.Sales-Data-Analysis-Business-Insights",
           officialName: "Microsoft Excel",
           officialUrl: "https://www.microsoft.com/en-us/microsoft-365/excel",
           type: "bi",
@@ -2547,7 +2739,7 @@
           title: "Excel KPI Dashboard & Performance Reporting",
           category: "Excel",
           tag: "Excel • KPI Cards • Slicers",
-          repoUrl: `${GITHUB_BASE}/excel-kpi-performance-dashboard`,
+          repoUrl: "https://github.com/Krantikumar07/Excel-KPI-Dashboard-Performance-Reporting",
           officialName: "Microsoft Excel",
           officialUrl: "https://www.microsoft.com/en-us/microsoft-365/excel",
           type: "bi",
@@ -2571,7 +2763,7 @@
           title: "Interactive Sales Performance Dashboard",
           category: "Power BI",
           tag: "Power BI • DAX • Data Modeling",
-          repoUrl: `${GITHUB_BASE}/sales-performance-powerbi-dashboard`,
+          repoUrl: "https://github.com/Krantikumar07/Interactive-Sales-Performance-Dashboard",
           officialName: "Microsoft Power BI",
           officialUrl: "https://www.microsoft.com/en-us/power-platform/products/power-bi",
           type: "bi",
@@ -2595,7 +2787,7 @@
           title: "Financial Performance & Profit Analysis",
           category: "Power BI",
           tag: "Power BI • P&L • Variance",
-          repoUrl: `${GITHUB_BASE}/financial-profit-analysis-powerbi`,
+          repoUrl: "https://github.com/Krantikumar07/Financial-Performance-Profit-Analysis",
           officialName: "Microsoft Power BI",
           officialUrl: "https://www.microsoft.com/en-us/power-platform/products/power-bi",
           type: "bi",
@@ -2619,7 +2811,7 @@
           title: "HR Analytics & Workforce Insights",
           category: "Power BI",
           tag: "Power BI • Attrition • Retention",
-          repoUrl: `${GITHUB_BASE}/hr-analytics-workforce-powerbi`,
+          repoUrl: "https://github.com/Krantikumar07/HR-Analytics-Workforce-Insights",
           officialName: "Microsoft Power BI",
           officialUrl: "https://www.microsoft.com/en-us/power-platform/products/power-bi",
           type: "bi",
@@ -2643,7 +2835,7 @@
           title: "Customer & Product Performance Dashboard",
           category: "Power BI",
           tag: "Power BI • Segmentation • Retention",
-          repoUrl: `${GITHUB_BASE}/customer-product-performance-powerbi`,
+          repoUrl: "https://github.com/Krantikumar07/Customer-Product-Performance-Dashboard",
           officialName: "Microsoft Power BI",
           officialUrl: "https://www.microsoft.com/en-us/power-platform/products/power-bi",
           type: "bi",
@@ -2667,7 +2859,7 @@
           title: "Business Data Analysis Using SQL",
           category: "SQL",
           tag: "SQL • MySQL • Joins & Aggregations",
-          repoUrl: `${GITHUB_BASE}/business-data-analysis-sql`,
+          repoUrl: "https://github.com/Krantikumar07/Business-Data-Analysis-Using-SQL",
           officialName: "MySQL Official",
           officialUrl: "https://www.mysql.com/",
           type: "sql",
@@ -2690,7 +2882,7 @@
           title: "Customer Orders & Revenue Analysis",
           category: "SQL",
           tag: "MySQL • RFM • Cohort Queries",
-          repoUrl: `${GITHUB_BASE}/customer-orders-revenue-sql`,
+          repoUrl: "https://github.com/Krantikumar07/Customer-Orders-Revenue-Analysis",
           officialName: "MySQL Official",
           officialUrl: "https://www.mysql.com/",
           type: "sql",
@@ -2713,7 +2905,7 @@
           title: "Data Cleaning & Exploratory Data Analysis",
           category: "Python",
           tag: "Python • Pandas • EDA",
-          repoUrl: `${GITHUB_BASE}/data-cleaning-eda-pandas`,
+          repoUrl: "https://github.com/Krantikumar07/Data-Cleaning-Exploratory-Data-Analysis",
           officialName: "Pandas Docs",
           officialUrl: "https://pandas.pydata.org/",
           type: "python",
@@ -2737,7 +2929,7 @@
           title: "Retail Sales Analysis & Visualization",
           category: "Python",
           tag: "Python • Pandas • Matplotlib",
-          repoUrl: `${GITHUB_BASE}/retail-sales-analysis-matplotlib`,
+          repoUrl: "https://github.com/Krantikumar07/Retail-Sales-Analysis-Visualization",
           officialName: "Matplotlib Docs",
           officialUrl: "https://matplotlib.org/",
           type: "python",
@@ -2761,7 +2953,7 @@
           title: "Numerical Data Analysis & Statistical Operations",
           category: "Python",
           tag: "Python • NumPy • Statistics",
-          repoUrl: `${GITHUB_BASE}/numerical-data-analysis-numpy`,
+          repoUrl: `${GITHUB_BASE}/Numerical-Data-Analysis-Statistical-Operations`,
           officialName: "NumPy Docs",
           officialUrl: "https://numpy.org/",
           type: "python",
@@ -2785,7 +2977,7 @@
           title: "Student Management System",
           category: "Desktop App",
           tag: "Python • SQL • Tkinter GUI",
-          repoUrl: `${GITHUB_BASE}/student-management-system-python-sql`,
+          repoUrl: `${GITHUB_BASE}/Student-Management-System-Python-SQL`,
           officialName: "Python Tkinter Docs",
           officialUrl: "https://docs.python.org/3/library/tkinter.html",
           type: "desktop",
@@ -2803,7 +2995,7 @@
           title: "Inventory Management System",
           category: "Desktop App",
           tag: "Python • SQL • Tkinter GUI",
-          repoUrl: `${GITHUB_BASE}/inventory-management-system-python-sql`,
+          repoUrl: `${GITHUB_BASE}/Inventory-Management-System-Python-SQL`,
           officialName: "Python Tkinter Docs",
           officialUrl: "https://docs.python.org/3/library/tkinter.html",
           type: "desktop",
@@ -2817,6 +3009,74 @@
           ]
         }
       ];
+
+      // README Raw Markdown Content
+      const readmeRawText = `# Kranti Kumar — Data Analytics Portfolio
+
+> **Turning Raw Data Into Business Decisions.**
+
+Aspiring **Data Analyst** and **BCA Undergraduate (2024–2027)** at Government College Ateli, Indira Gandhi University, Meerpur. Skilled in **Excel, SQL, MySQL, Python (Pandas, NumPy, Matplotlib)**, and **Power BI**, with hands-on training from **ZillionSoftech IT Training Institute** (https://www.zillionsoftech.com/).
+
+## Tech Stack
+- **BI & Spreadsheets:** Microsoft Excel (Pivot Tables, Formulas, Slicers), Power BI (Dashboards, KPIs)
+- **Databases:** SQL, MySQL, MySQL Workbench
+- **Python Ecosystem:** Python, Pandas, NumPy, Matplotlib, Tkinter
+- **Developer Tools:** VS Code, Git, GitHub, HTML, CSS
+
+## Portfolio Projects (13)
+1. **Sales Data Analysis & Business Insights** — https://github.com/Krantikumar07/.Sales-Data-Analysis-Business-Insights
+2. **Excel KPI Dashboard & Performance Reporting** — https://github.com/Krantikumar07/Excel-KPI-Dashboard-Performance-Reporting
+3. **Interactive Sales Performance Dashboard** — https://github.com/Krantikumar07/Interactive-Sales-Performance-Dashboard
+4. **Financial Performance & Profit Analysis** — https://github.com/Krantikumar07/Financial-Performance-Profit-Analysis
+5. **HR Analytics & Workforce Insights** — https://github.com/Krantikumar07/HR-Analytics-Workforce-Insights
+6. **Customer & Product Performance Dashboard** — https://github.com/Krantikumar07/Customer-Product-Performance-Dashboard
+7. **Business Data Analysis Using SQL** — https://github.com/Krantikumar07/Business-Data-Analysis-Using-SQL
+8. **Customer Orders & Revenue Analysis** — https://github.com/Krantikumar07/Customer-Orders-Revenue-Analysis
+9. **Data Cleaning & Exploratory Data Analysis** — https://github.com/Krantikumar07/Data-Cleaning-Exploratory-Data-Analysis
+10. **Retail Sales Analysis & Visualization** — https://github.com/Krantikumar07/Retail-Sales-Analysis-Visualization
+11. **Numerical Data Analysis & Statistical Operations** (Python / NumPy)
+12. **Student Management System** (Python + SQL + Tkinter)
+13. **Inventory Management System** (Python + SQL + Tkinter)
+
+## Contact
+- **Email:** kkrantikumar351@gmail.com
+- **Phone:** +91 9050325192
+- **Location:** Mahendragarh, Haryana, India
+- **LinkedIn:** https://linkedin.com/in/kranti-kumar-223361350/
+- **GitHub:** https://github.com/Krantikumar07`;
+
+      const readmeRawPanel = document.getElementById("readmeRawPanel");
+      const readmePreviewPanel = document.getElementById("readmePreviewPanel");
+      const btnReadmePreview = document.getElementById("btnReadmePreview");
+      const btnReadmeRaw = document.getElementById("btnReadmeRaw");
+      const copyReadmeBtn = document.getElementById("copyReadmeBtn");
+
+      readmeRawPanel.textContent = readmeRawText;
+
+      btnReadmePreview.addEventListener("click", function () {
+        btnReadmePreview.classList.add("active");
+        btnReadmeRaw.classList.remove("active");
+        readmePreviewPanel.style.display = "block";
+        readmeRawPanel.style.display = "none";
+      });
+
+      btnReadmeRaw.addEventListener("click", function () {
+        btnReadmeRaw.classList.add("active");
+        btnReadmePreview.classList.remove("active");
+        readmePreviewPanel.style.display = "none";
+        readmeRawPanel.style.display = "block";
+      });
+
+      copyReadmeBtn.addEventListener("click", function () {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(readmeRawText).catch(() => {});
+        }
+        const prev = this.textContent;
+        this.textContent = "Copied!";
+        setTimeout(() => {
+          this.textContent = prev;
+        }, 1500);
+      });
 
       function buildVisualMarkup(p) {
         if (p.type === "bi") {
@@ -3055,7 +3315,7 @@
       });
 
       // Copy Buttons in Contact
-      document.querySelectorAll(".copy-mini-btn").forEach((btn) => {
+      document.querySelectorAll(".copy-mini-btn[data-copy]").forEach((btn) => {
         btn.addEventListener("click", function () {
           const val = this.getAttribute("data-copy");
           if (navigator.clipboard && navigator.clipboard.writeText) {
