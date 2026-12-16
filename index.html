@@ -1126,7 +1126,7 @@
     }
 
     /* ============================================================
-       9. PROJECTS GALLERY (13 PROJECTS + REPOSITORY & OFFICIAL LINKS)
+       9. PROJECTS GALLERY (13 PROJECTS + REPO & OFFICIAL LINKS)
     ============================================================ */
     .filter-bar {
       display: flex;
@@ -1499,7 +1499,7 @@
     }
 
     /* ============================================================
-       11. PORTFOLIO README SECTION (GITHUB README.md SHOWCASE)
+       11. PORTFOLIO README SECTION (GITHUB README.md SHOWCASE + COPY)
     ============================================================ */
     .readme-card {
       background: var(--bg-card);
@@ -1525,6 +1525,8 @@
 
     .readme-tabs {
       display: flex;
+      flex-wrap: wrap;
+      align-items: center;
       gap: 0.45rem;
     }
 
@@ -1620,7 +1622,7 @@
     }
 
     /* ============================================================
-       12. ATS-FRIENDLY PRINTABLE RESUME SECTION
+       12. PRINTABLE RESUME SECTION
     ============================================================ */
     .resume-sheet {
       background: var(--bg-card);
@@ -1694,7 +1696,7 @@
     }
 
     /* ============================================================
-       13. CONTACT SECTION
+       13. CONTACT SECTION + COPY BUTTONS
     ============================================================ */
     .contact-grid {
       display: grid;
@@ -1747,6 +1749,13 @@
       background: var(--badge-bg);
       color: var(--accent-primary);
       border: 1px solid var(--border-accent);
+      transition: all 0.2s ease;
+    }
+
+    .copy-mini-btn:hover,
+    .copy-mini-btn.copied {
+      background: var(--accent-primary);
+      color: #060B19;
     }
 
     .form-row {
@@ -2454,7 +2463,7 @@
   </section>
 
   <!-- ============================================================
-       SECTION 8: PORTFOLIO README SECTION (PREVIEW + RAW MARKDOWN)
+       SECTION 8: PORTFOLIO README SECTION (PREVIEW + RAW MARKDOWN + COPY)
   ============================================================ -->
   <section id="readme" class="section-band alt-band">
     <div class="container">
@@ -2523,14 +2532,14 @@
   </section>
 
   <!-- ============================================================
-       SECTION 9: ATS-FRIENDLY PRINTABLE RESUME SECTION
+       SECTION 9: RESUME SECTION
   ============================================================ -->
   <section id="resume" class="section-band">
     <div class="container">
       <div class="section-head reveal no-print">
         <div>
           <span class="section-divider-pill">Section 08 &bull; Curriculum Vitae</span>
-          <h2 class="section-title">ATS-Formatted Resume</h2>
+          <h2 class="section-title">Resume</h2>
         </div>
         <button class="btn-primary" onclick="window.print()">Download / Print PDF Resume</button>
       </div>
@@ -2593,7 +2602,7 @@
   </section>
 
   <!-- ============================================================
-       SECTION 10: CONTACT SECTION
+       SECTION 10: CONTACT SECTION WITH COPY BUTTONS
   ============================================================ -->
   <section id="contact" class="section-band alt-band">
     <div class="container">
@@ -2630,17 +2639,26 @@
 
             <div class="contact-tile">
               <div>
-                <small>LOCATION</small>
-                <strong>Mahendragarh, Haryana, India</strong>
+                <small>GITHUB</small>
+                <a href="https://github.com/Krantikumar07" target="_blank" rel="noopener">https://github.com/Krantikumar07</a>
               </div>
+              <button type="button" class="copy-mini-btn" data-copy="https://github.com/Krantikumar07">Copy</button>
             </div>
 
             <div class="contact-tile">
               <div>
-                <small>PROFILES</small>
-                <a href="https://linkedin.com/in/kranti-kumar-223361350/" target="_blank" rel="noopener">LinkedIn</a> &bull;
-                <a href="https://github.com/Krantikumar07" target="_blank" rel="noopener">GitHub</a>
+                <small>LINKEDIN</small>
+                <a href="https://linkedin.com/in/kranti-kumar-223361350/" target="_blank" rel="noopener">linkedin.com/in/kranti-kumar-223361350/</a>
               </div>
+              <button type="button" class="copy-mini-btn" data-copy="https://linkedin.com/in/kranti-kumar-223361350/">Copy</button>
+            </div>
+
+            <div class="contact-tile">
+              <div>
+                <small>LOCATION</small>
+                <strong>Mahendragarh, Haryana, India</strong>
+              </div>
+              <button type="button" class="copy-mini-btn" data-copy="Mahendragarh, Haryana, India">Copy</button>
             </div>
           </div>
         </div>
@@ -2703,12 +2721,10 @@
   </div>
 
   <!-- ============================================================
-       JAVASCRIPT: PROJECTS, EXACT REPO URLS, README, SANDBOX & CANVAS
+       JAVASCRIPT: ALL 13 EXACT REPO URLS, COPY HANDLERS, README & CANVAS
   ============================================================ -->
   <script>
     document.addEventListener("DOMContentLoaded", function () {
-      const GITHUB_BASE = "https://github.com/Krantikumar07";
-
       const projects = [
         {
           id: 1,
@@ -2953,7 +2969,7 @@
           title: "Numerical Data Analysis & Statistical Operations",
           category: "Python",
           tag: "Python • NumPy • Statistics",
-          repoUrl: `${GITHUB_BASE}/Numerical-Data-Analysis-Statistical-Operations`,
+          repoUrl: "https://github.com/Krantikumar07/Numerical-Data-Analysis-Statistical-Operations",
           officialName: "NumPy Docs",
           officialUrl: "https://numpy.org/",
           type: "python",
@@ -2977,7 +2993,7 @@
           title: "Student Management System",
           category: "Desktop App",
           tag: "Python • SQL • Tkinter GUI",
-          repoUrl: `${GITHUB_BASE}/Student-Management-System-Python-SQL`,
+          repoUrl: "https://github.com/Krantikumar07/student_management_system",
           officialName: "Python Tkinter Docs",
           officialUrl: "https://docs.python.org/3/library/tkinter.html",
           type: "desktop",
@@ -2995,7 +3011,7 @@
           title: "Inventory Management System",
           category: "Desktop App",
           tag: "Python • SQL • Tkinter GUI",
-          repoUrl: `${GITHUB_BASE}/Inventory-Management-System-Python-SQL`,
+          repoUrl: "https://github.com/Krantikumar07/Inventory-Management-System",
           officialName: "Python Tkinter Docs",
           officialUrl: "https://docs.python.org/3/library/tkinter.html",
           type: "desktop",
@@ -3034,9 +3050,9 @@ Aspiring **Data Analyst** and **BCA Undergraduate (2024–2027)** at Government 
 8. **Customer Orders & Revenue Analysis** — https://github.com/Krantikumar07/Customer-Orders-Revenue-Analysis
 9. **Data Cleaning & Exploratory Data Analysis** — https://github.com/Krantikumar07/Data-Cleaning-Exploratory-Data-Analysis
 10. **Retail Sales Analysis & Visualization** — https://github.com/Krantikumar07/Retail-Sales-Analysis-Visualization
-11. **Numerical Data Analysis & Statistical Operations** (Python / NumPy)
-12. **Student Management System** (Python + SQL + Tkinter)
-13. **Inventory Management System** (Python + SQL + Tkinter)
+11. **Numerical Data Analysis & Statistical Operations** — https://github.com/Krantikumar07/Numerical-Data-Analysis-Statistical-Operations
+12. **Student Management System** — https://github.com/Krantikumar07/student_management_system
+13. **Inventory Management System** — https://github.com/Krantikumar07/Inventory-Management-System
 
 ## Contact
 - **Email:** kkrantikumar351@gmail.com
@@ -3053,6 +3069,43 @@ Aspiring **Data Analyst** and **BCA Undergraduate (2024–2027)** at Government 
 
       readmeRawPanel.textContent = readmeRawText;
 
+      function copyTextFallback(text, buttonEl, successLabel) {
+        const finish = () => {
+          if (!buttonEl) return;
+          const prev = buttonEl.textContent;
+          buttonEl.textContent = successLabel || "Copied!";
+          buttonEl.classList.add("copied");
+          setTimeout(() => {
+            buttonEl.textContent = prev;
+            buttonEl.classList.remove("copied");
+          }, 1500);
+        };
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(finish).catch(() => {
+            const ta = document.createElement("textarea");
+            ta.value = text;
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand("copy"); } catch (_) {}
+            document.body.removeChild(ta);
+            finish();
+          });
+        } else {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand("copy"); } catch (_) {}
+          document.body.removeChild(ta);
+          finish();
+        }
+      }
+
       btnReadmePreview.addEventListener("click", function () {
         btnReadmePreview.classList.add("active");
         btnReadmeRaw.classList.remove("active");
@@ -3068,14 +3121,7 @@ Aspiring **Data Analyst** and **BCA Undergraduate (2024–2027)** at Government 
       });
 
       copyReadmeBtn.addEventListener("click", function () {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(readmeRawText).catch(() => {});
-        }
-        const prev = this.textContent;
-        this.textContent = "Copied!";
-        setTimeout(() => {
-          this.textContent = prev;
-        }, 1500);
+        copyTextFallback(readmeRawText, this, "Copied!");
       });
 
       function buildVisualMarkup(p) {
@@ -3318,14 +3364,7 @@ Aspiring **Data Analyst** and **BCA Undergraduate (2024–2027)** at Government 
       document.querySelectorAll(".copy-mini-btn[data-copy]").forEach((btn) => {
         btn.addEventListener("click", function () {
           const val = this.getAttribute("data-copy");
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(val).catch(() => {});
-          }
-          const prev = this.textContent;
-          this.textContent = "Copied";
-          setTimeout(() => {
-            this.textContent = prev;
-          }, 1400);
+          copyTextFallback(val, this, "Copied");
         });
       });
 
